@@ -1,0 +1,751 @@
+c      1       2       3       4       5       6       7       8       9      10
+c      |       |       |       |       |       |       |       |       |       |
+c. Primary HEC-5Q data set.  The data contained within this file and associated
+c. subordinate data files provide all supplemental input for the temperature /
+c. water quality component of HEC-5Q.
+
+c. Extensive comments are included within the data set to provide insights
+c. into the data preparation process.  The definition and significance of the
+c. individual data entries are provided in the User's Manual.  Specific data
+c. entries are defined in Exhibit 3 of the User's Manual.
+
+c. The USBR-HWMS interface utilizes comments identified by
+c. "CV" - vertically segmented reservoir
+c. "CL" - Longitudinally segmented reservoirs
+c. "CS" - streams
+c. "CA" - WQ parameter output control
+
+Ti      Thermal analysis Sacramento River System above Red Bluff
+Ti      Calabrated for - 2002 - 2016 conditions 
+Ti      WQCB demonstration
+
+c. Flow at 24 hour time steps and water quality at 6-hour time steps.
+
+JA      19910913        20030930       6       C       1       2
+
+c. Two output files are specified.    The "US_5Q.out" file is the traditional
+c. printer output file. 
+
+c. The "5R_5Q.out" file is the traditional printer output file. 
+ 
+JF  out=  H5Q.2015.out
+  
+TEMPERATURE OUTPUT    F
+
+CDF OUT         2015.demo.csv
+c.CDF TIME    18:00
+c. the following text (csv optional) output provide the Excel input that were used in the 2002 calibration.
+c. reference "USBRpresentation4.ppt"
+c. flag          element Parameter Identification
+cp-rm        220   309.7       1    500 Shasta Temp-F
+cp-rm        200   301.5       1    500 Keswick Temp-F
+cp-rm        200   289.5       1    500 abv CLEAR Creek Temp-F
+cp-rm        178   276.5       1    500 Balls Ferry Temp-F
+cp-rm        170   266.5       1    500 Jellys Ferry Temp-F
+cp-rm        170   257.5       1    500 Bend Bridge Temp-F
+
+LakeProFile     TWS_profiles.csv
+
+c... the following will save the temperature profile for a single date.  By omitting the year
+c    the profile will be saved on the indicated date/time for each year of simulation
+c.LakeproDate          220   temp 30-Apr-1922 12:00                                                         Shasta Lake
+
+c.  Specifying the date as "12 Months" will output computed profiles on the 15th of each month
+LakeproDate          340   temp 12 months   12:00                                                         Trinity
+LakeproDate          240   temp 12 months   12:00                                                         Whiskeytown
+LakeproDate          220   temp 12 months   12:00                                                         Shasta
+c. activate the next record to sort "by LakeproFile" input order ... creates a second file with *.ord extension
+c. eg, Trinity first, Whiskeytown second and Shasta last
+OrderLakeProFile
+
+c. "E=1DAY" for daily average output
+ZW 5Q.output.dss  A=abv_RedBluff  f=2015.demo
+
+c inflows
+JI     1 TEMP    A=inflow_Temp B=Shasta
+JI     4 TEMP    A=inflow_Temp B=Trinity_LW
+JI     2 TEMP    A=inflow_Temp B=Trinity
+JI     3 TEMP    A=inflow_Temp B=Whiskeytown
+JI     8 TEMP    A=inflow_Temp B=Stony Cr
+JI     9 TEMP    A=inflow_Temp B=Thomes Cr
+JI    10 TEMP    A=inflow_Temp B=Battle Cr
+JI    11 TEMP    A=inflow_Temp B=Cow Cr
+JI    12 TEMP    A=inflow_Temp B=Cottonwood Cr
+
+c reservoir volume and outflow
+JY   220         VOL FLOW SVTM46.0 SVTM48.0 SVTM50.0 SVTM52.0 SVTM54.0 SVTM56.0 B=Shasta
+JY   340         VOL FLOW B=Trinity
+JY   320         VOL FLOW B=Lewiston
+JY   240         VOL FLOW B=Whiskeytown
+JY   200         VOL FLOW B=Keswick
+
+c Streams >>> Search for "DSS Write path" in the 5Q output file to check assignment of JZ output locations                                                         
+JZ  -340   239.5 TEMP FLOW A=Trinity  B=blw Tinity dam
+JZ  -330   230.5 TEMP FLOW A=Trinity  B=abv Lewiston
+JZ  -300   218.5 TEMP FLOW A=Trinity  B=blw Lewiston
+JZ  -242     1.0 TEMP FLOW A=Clear Creek  B=CLEAR_CR_TUNNEL
+JZ  -232    16.4 TEMP FLOW A=Clear Creek  B=WHISKEYTOWN
+JZ  -232     9.6 TEMP FLOW A=Clear Creek  B=IGO
+JZ  -212     4.0 TEMP FLOW A=Clear Creek  B=SPRING_CR_TUNNEL
+JZ  -220   310.6 TEMP FLOW A=Sacramento  B=blw SHASTA
+JZ  -200   301.5 TEMP FLOW A=Sacramento  B=blw KESWICK
+JZ  -200   289.5 TEMP FLOW A=Sacramento  B=abv CLEAR creek
+JZ  -180   288.5 TEMP FLOW A=Sacramento  B=blw CLEAR creek
+JZ  -180   284.0 TEMP FLOW A=SACRAMENTO  B=Anderson
+JZ  -180     0.5 TEMP FLOW A=clear creek  B=abv sacramento
+JZ  -178   279.9 TEMP FLOW A=Sacramento  B=COW creek
+JZ  -178   276.2 TEMP FLOW A=Sacramento  B=BALLS FERRY
+JZ  -174   272.9 TEMP FLOW A=Sacramento  B=COTTONWOOD CR
+JZ  -170   266.5 TEMP FLOW A=Sacramento  B=JELLYS FERRY
+JZ  -170   259.9 TEMP FLOW A=Sacramento  B=BEND Bridge
+JZ  -160   243.0 TEMP FLOW A=Sacramento  B=RED BLUFF dam
+
+
+c. DSS input
+c.  A Part                   B Part        C Part        F Part        E Part  D Part
+c.  MET DATA           GERBER2SHASTA        EQTEMP       AVERAGE       6HOUR    01JAN1990 - 01DEC1999
+c.   - - - - - - - -   - - - - - - - - -    EXRATE       AVERAGE       6HOUR    01JAN1990 - 01DEC1999
+c.   - - - - - - - -   - - - - - - - - -    SWRAD        AVERAGE       6HOUR    01JAN1990 - 01DEC1999
+c.   - - - - - - - -   - - - - - - - - -    WIND         AVERAGE       6HOUR    01JAN1990 - 01DEC1999
+
+c. Note that the "C" part may be omitted if these C part identifications are used
+c. If the "C part" is included, the input sequence must be for ET, KE, solar rad and wind
+
+EZ     1       6     ZR         Gerber 
+ET  A=MET DATA   B=Gerber_6HR   E=6HOUR   F=average
+
+EZEND
+
+
+list
+
+c. The QC Records triggers simulation of water quality parameters in addition to
+c. temperature.
+
+c IPHYTO   CONID(1)
+c.QC     6       0       1       3       3       2       2       0
+QC     1       1       0       0       0       0       0       0
+
+TQ   Inflow Tracer
+
+CA          TEMP     1.0    40.0   90.0 TEMPERATURE (F)                                                             
+c. CA          FLOW  35.314      0. 25000. Flow (cfs)                    
+c.  - & + flows for plotting reservoir inflow and outflow                          
+CA          FLOW  35.314   -500.   500. Flow (cfs)                                                             
+CA          TDS       1.    500.  1500. Tracer                                                                
+
+L1    30       1
+
+c.  IRCP    METL     IPL     SDZ   EDMAX   XQPCT   XQDEP      IZ   FICEL
+c.  Trinity Lake
+CV Trinity River, Trinity , 250. , 240.
+L2   340       1       0  3.2814     -.8      .3       1       0       0
+
+c.  FK2R    FK2C    FK2S   SFMET1  SFMET2  sfmet3  QD_EV
+c... QD_EV = 0 ... Flows from QD Records represent net diversion. (see J9.1 Record) 
+c... QD_EV = 1 ... Flows from QD Records represent net evaporation.
+L2     1       1       1     -1.     .80     1.0       0
+c... surface heat exchange   ^^^     ^^^
+C. Scaling factors for===>   EQT1    EQT2    KEF
+
+C. SEASONAL EXCO
+LE             1      22      90      20     120      12     180      15
+LE           240      15     366      22
+
+c      1       2       3       4       5       6       7       8       9      10
+c      |       |       |       |       |       |       |       |       |       |
+C... LR record revised for current HEC5Q code
+LR     I IN F          2     1.     5000 Trinity River                      .035                    -.05     .80
+
+L3 .0001  .12E-6  .12E-4     -.7    -15.     .25
+c. ^^^^^ allow some small negative gradient to prevent unintended destratification
+
+c... Dec 22 call
+c... Bypass power to access cold water pool during 2009 and 2014
+c... Low level outlet open or closed ... 2.000 cfs capacity
+c... Some power production to maintain minimum flow.
+c... daily average flow through the low level outlet is based on the hours of operation
+c... will need to be considered during future calibration
+
+c.... defined power bypass fraction
+L5   400    7800    2000                                                       ZR
+ZR Frac  A=Trinity  B=Trinity Dam c=FLOW-Bypass e=1DAY F=Fraction
+
+L6   100   12000    2365
+
+c.L7   400    4600    2030
+L7   400    4600    2110
+c. The "USBR opp:" file only applies to the following option.
+c. It has no function when the Bypass fraction is defined explicitly (ZR above)
+c. however, some control problems may result if the output file is not specified
+USBR opp: Trinity_Power_Bypass.txt
+c. NOT IMPLEMENTED HERE... WOULD REPLACE L5, L6 & L7 ABOVE !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+c... Trinity Dam power bypass operation is based on Dec 22 conference call, two Figures #2 
+c.   flow versus head plots and recent turbine retrofit plots. (references?)
+c... History
+c.   Power bypass for temperature control (access cold water pool) occurred in 2009 and 2014
+c.   Turbines were upgraded to increase capacity and efficiency during the past few years
+c... Operating rules for power bypass:
+c.   The low level (Auxiliary) outlet is either open or closed with an outlet capacity computed
+c      as a function of Lake elevation (approximately 2,000 cfs at typical Lake levels)
+c.   Temperature compliance assumes a blend of power production to maintain minimum flow below the Dam
+c.   and the Auxiliary open for a sufficient time to pass the bypass flow.
+
+c.   (i.e., daily average flow through the Auxiliary outlet determines the hours of operation)
+
+c.      L5 = Auxiliary Outlet (power bypass)
+c.      L7 = Power/River Outlet
+c.      L6 = Morning Glory Spillway
+c... Dimensions / elevation based on Figure 2 invert elevations and tunnel diameter
+c...    Invert/crest Elev    Diameter   Centerline / Crest Elev (assumed) 
+c L5         1995.5             7'             2000
+c L7         2100.0            20'             2110
+c L6         2370.0            54'             2370
+c.   Bypass power to achieve temperature compliance is based on targets defined by PT records 
+c.   (i.e., summer/fall temperature objective = 49 Fahrenheit)
+c.   The first 72 columns of the L5 Record are standard HEC5Q data 
+c.   Data beyond column 72 provide the following power bypass constraints
+c. The following input is confirmed by Rod Wittler of Reclamation
+c. Bypass power to achieve temperature compliance; Target = 49F using PT records
+c. Maximum fraction of flow through the low level (Auxiliary) outlet-L5 |  16-Hr |   
+c. Minimum fraction of flow through the low level (Auxiliary) outlet-L5         |  4-Hr |
+c. Maximum flow through the low level Sluice gate                                      |       |
+c. Calendar date limits for Power bypass to low level outlet                                   |       |       |
+c. Minimum storage (TAF) for suspending Auxiliary outlet limits                                                |       |
+c.<<<< L5   100    2000    2000                                                     .67     .16   1000.  15-Aug  31-Oct    450.
+c.   Standard HEC5Q input for spillway (L6) and power/river outlet (L7)
+c.<<<<L6    54   12000    2370
+c.<<<<L7   400    7800    2110
+c.   The flow limits on the L5 and L7 Records are place holders to meet model requirements
+c.   The actual outlet capacities are computed in the Trinity specific code section of HEC5Q
+c.   as a function of watersurface elevation.  These relationships are described in
+c.   "HEC-5Q Water Temperature Model, Sacramento River System"  The power generation outflow
+c.   and the river outlet flow share the same outlet conduit, therefore, there is no distinction
+c.   between the generation flow and release of excess flow to the River from a temperature
+c.   perspective.  (The Auxiliary outlet is approximately 100' lower than the power/river outlet)
+c.   The outlet operation summary file reports the maximum power potential for information only
+c.   The following Record names the outlet summary file and implements the power bypass operation.
+c.   note that the character string "USBR opp:" is interchangeable with "SAVE opp:"
+c.<<<<USBR opp: Trinity_Power_Bypass.txt
+
+L8           200     400     500     600     700     800     880     960    1040
+L8  1120    1200    1280    1360    1440    1520    1600    1620    1640    1660
+L8  1680    1700    1720    1740    1760    1780    1800    1820    1840    1860
+L8  1880    1900    1920    1940    1960    1980    2000    2020    2040    2060
+L8  2080    2100    2120    2140    2160    2180
+
+c.RE    45    1950    1960    1970    1980    1990    2000    2010    2020    2030
+c.RE  2040    2050    2060    2070    2080    2090    2100    2110    2120    2130
+c.RE  2140    2150    2160    2170    2180    2190    2200    2210    2220    2230
+c.RE  2240    2250    2260    2270    2280    2290    2300    2310    2320    2330
+c.RE  2340    2350    2360    2370    2380    2390
+
+L9 temp       9.
+L9 CONS1    1000
+
+c. No coefficients are required for thermal analysis or for conservative parameters.
+
+c. Records containing values of coefficients and rate constants used in the
+c. equations for various water quality parameters would be inserted here.  The
+c. coefficients specified on records KA through KE are global and pertain to
+c. all reservoirs and stream reaches.  These coefficients can only be set with
+c. the first reservoirs data.  If these data are not entered at that time,
+c. the default values would apply.
+
+c. The remaining records would contain coefficients and rate constants that apply
+c. to specific reservoirs.  These coefficients must be provided for the first
+c. reservoir in the system since many coefficients have no default values.
+c. These coefficients would apply to all subsequent reservoirs and stream
+c. sections if not respecified with the subsequent reservoir and stream data sets.
+
+EL
+
+c.  IRCP    METL     IPL     SDZ   EDMAX   XQPCT   XQDEP
+CL Lewiston, Trinity River, Trinity River, 229.9, 220.1
+L2   320       1                     8.0      .4       1
+c.  FK2R    FK2C    FK2S   SFMET1  SFMET2  sfmet3  QD_EV
+L2     1       1       1     -1.     .85     1.0       0
+
+c.RS    17      14      65     167     318     547     941    1543    2397    3598
+c.RS  5181    7232    9871   13175   13925   14685   15445   16200
+c.RE    17    1840    1845    1850    1855    1860    1865    1870    1875    1880
+c.RE  1885    1890    1895    1900    1901    1902    1903    1904
+c.... constant head                           ^^^^
+LS     9       8     5.0    1000
+
+C. Layering
+lt     9  .01E-4   1.E-4   2.E-6     -2.    1.10
+lu           .11     .11     .11     .11     .11     .11     .11     .11     .12
+
+R2     1    1000    1880     100    1890     300    1900     450    1910     550
+R3  1920     600
+
+LI        CP         330      1. Trinity River
+LV   US      .11     .11     .11     .11     .11     .11     .11     .11     .12
+
+R2     2    1000    1875     100    1880     200    1890     350    1900     500
+R3  1910     600    1920     700
+
+LV   US      .11     .11     .11     .11     .11     .11     .11     .11     .12
+
+R2     3    1000    1870     100    1880     200    1890     400    1900     600
+R3  1910     800    1920     900
+
+R2     4    1000    1865     100    1880     200    1890     300    1900     450
+R3  1910     600    1920     700
+
+c.L.V  DS        -1       8    1.33
+
+R2     5    1000    1860     100    1870     150    1880     300    1890     400
+R3  1900     550    1910     700    1920     800
+
+R2     6    1000    1855     100    1870     200    1880     300    1890     450
+R3  1900     550    1910     600    1920     660
+
+R2     7    1000    1850     100    1865     250    1880     500    1890     650
+R3  1900     800    1910     900    1920     960
+
+R2     8    1000    1845     100    1860     200    1880     250    1900     300
+R3  1920     350
+
+c. some tributary / diversion is required! (LI Record)
+LI    W QD F          14      1.    diversions
+
+R2     9    1000    1840     100    1860     180    1880     280    1900     350
+R3  1920     400
+
+LW   DS        1   1860.    100.      0
+
+c.... October cold water release from Trinity(isothermal)
+L9  TEMP      9.
+L9 CONS1    1000
+
+EL
+
+c ********* Dummy Reservoir: Clear Creek Tunnel inflow to Whiskeytown ************
+c.ID IRCP   METL     IPL     SDZ    EDMAX   XQPCT   XQDEP     IZ   FICEL
+L2   244       1                      3.      .4       1
+LA           12.
+RS     5      2.     12.     24.     36.     52.                                 dummy
+RA     5      2.      3.      5.      6.      7.
+RE     5    1200    1205    1210    1212    1214
+
+LS                   1.0     200       0      12       3    1105
+R1     1      10       2      40     100       0
+LI      R              5      1. Clear Creek Tunnel
+R1     2      10       2      40     100       0
+
+L9  TEMP     10.       0
+L9 CONS1    1000
+
+EL
+c. Whiskeytown Lake
+CV Clear Creek, Whiskeytown, 22.2, 16.6
+c.  IRCP    METL     IPL     SDZ   EDMAX   XQPCT   XQDEP
+L2   240       1       0  3.2814     -.8     .25       1
+c.  FK2R    FK2C    FK2S   SFMET1  SFMET2  sfmet3  QD_EV
+L2     1       1       1     -1.    0.85     1.0       0
+
+C. SEASONAL EXCO
+c.LE             1      16     120      16     180      12     300      12
+c.LE           366      16
+LE             1       9     120       9     180       6     300       6
+LE           366       9
+
+c      1       2       3       4       5       6       7       8       9      10
+c      |       |       |       |       |       |       |       |       |       |       |       |       |       |
+LR     I IN F          3     1.     5000 Clear / Whiskey Creek              .020                    -.05     .95
+LR     cp            242     1.     5000 Clear Creek PH                     .033
+c. Temperature Curtain - very little entrainment
+c.LR     cp            242     1.     5000 Clear Creek PH                     .001
+
+c... December 22 call
+c... temperature curtain began to fail around 2004 and has not been repaired
+c... consider in future calibration 
+
+L3 .0001   .5E-6   .2E-4     -.7    -15.     .25
+
+L5    80     900     990
+L6    80   15000    1200
+LD   480            1080
+
+l8           100     150     200     250     300     350     400     450     500
+L8   550     600     800    1000    1100    1200    1300    1400    1500    1600
+L8  1700    1800    1900    2000    2100    2200    2300    2400
+
+c.RE    26     980     990    1000    1010    1020    1030    1040    1050    1060
+c.RE  1070    1080    1090    1100    1110    1120    1130    1140    1150    1160
+c.RE  1170    1180    1190    1200    1210    1220  
+
+L9 temp       9.
+L9 CONS1    1000
+
+EL
+
+c ********* Dummy Reservoir: Spring Creek Tunnel inflow to Keswick ************
+c.ID IRCP   METL     IPL     SDZ    EDMAX   XQPCT   XQDEP     IZ   FICEL
+L2   214       1                      3.      .4       1
+LA           12.
+RS     5      2.     12.     24.     36.     52.                                 dummy
+RA     5      2.      3.      5.      6.      7.
+RE     5     580     585     590     592     594
+
+LS                   1.0     200       0      12       3    1105
+R1     1      10       2      40     100       0
+LI      R              6      1. Spring Creek Tunnel
+R1     2      10       2      40     100       0
+
+L9  TEMP     10.       0
+L9 CONS1    1000
+
+EL
+
+c... Shasta TCD operation output file
+Shasta Dam TCD opp file TCD_2015.CSV
+
+c.  IRCP    METL     IPL     SDZ   EDMAX   XQPCT   XQDEP
+c. Lake Shasta
+CV Sacramento River, Shasta,322.9, 310.0
+c....  "METL" reference meteorological zone; Gerber_1920 is now met zone #1
+c.L2   220       1       1  3.2814     -.8      .3       1
+c. 1 foot element thickness
+L2   220       1       1    1.00     -.8      .3       1
+c.  FK2R    FK2C    FK2S   SFMET1  SFMET2  sfmet3  QD_EV
+c.L2     1       1       1     -3.     .90     1.0       1
+L2     1       1       1     -3.     .95     1.0       0
+c... surface heat exchange   ^^^     ^^^
+c...  "SFMET1  SFMET2" change equilibrium temperature (eq.temp) via offset and slope to reflect wind speed adjustment 
+c....    Gerber2Shasta eq.temp was computed assuming a wind scaling factor of 2.0.  
+c....    Gerber_1920 eq.temp did not have a wind scaling factor therefore eq.temps are higher.
+c....    The eq.temp scaling compensates for the higher eq.temps.
+
+C. SEASONAL EXCO
+c.LE             1      16     120      16     180      12     300      12
+c.LE           366      16
+c.LE             1      12     120      12     150       8     300       8
+c.LE           366      12
+LE             1      14     120      14     150      10     300      10
+LE           366      14
+
+c      1       2       3       4       5       6       7       8       9      10
+c      |       |       |       |       |       |       |       |       |       |
+ 
+c... Trib # 4, Shasta flow weighted inflow temperature, 2002 - 2016
+c... Trib #13, Seasonal average of flow weighted Shasta inflow temperature, 2001 - 2016
+LR     I IN F          4      1.   15000 Shasta flow weighted                .05                     -.5     .98
+c....                      minor adjustment to inflow entrainment and inflow temperature, offset and slope 
+L3 .0001   1.E-6 .225E-4     -.7    -10.     .33
+c. ^^^^^ ... small increase in the water column minimum stability to prevent unintended lake destratification
+
+c.... defined power bypass fraction for Shasta
+c.... Refer to "TR-AR-5Q_inputs.docx", March 2017 version.
+L5   603   22000     942     603   24500     842     680   17500     742      -1    ZR
+ZR Frac  A=Sacramento  B=Shasta Dam c=FLOW-Bypass e=1DAY F=Fraction
+
+L6   300  150000    1060
+c.L7  5000   18000     710     922                                               1
+c.L7  5000   18000     817    1022                                              -1
+L7  1000   18000     817
+
+L8            28      34      47      59      68      85     104     123     145
+L8   174     232     238     276     316     366     467     459     502     557
+L8   678     683     749     819     890     969    1044    1182    1205    1289
+L8  1376    1468    1554    1657    1752    1854    1951    2060    2175    2294
+L8  2388    2408    2543    2656    2770    2895    2974    3023    3108    3133
+
+c.RE  49     630     640     650     660     670     680     690     700     710
+c.RE 720     730     740     750     760     770     780     790     800     810
+c.RE 820     830     840     850     860     870     880     890     900     910
+c.RE 920     930     940     950     960     970     980     990    1000    1010
+c.RE1018    1020    1030    1040    1050    1060    1067    1070    1077    1080
+
+c. Temperature objectives penality function and year specific (DSS) or seasonal temperature targets
+PL     1      2.     100       0      -2       0       0       0
+
+c. example of seasonal temperature targets
+c. Calendar date inputs: deg F
+c.PT           1/1    60.8    4/07    53.6    7/07    48.2    9/15    44.6
+c.PT         12/07    60.8   12/31    60.8
+c.  Julian date inputs: deg C
+c.PT          1.    16.0     97.    12.0    188.     9.0    258.     7.0
+c.PT        341.    16.0    366.    16.0
+
+c. unit conversion is based on "C=Temp-F" or units = "DEGF", otherwise Celsius is assumed
+c. flow weighted outflow temperature - (CDEC hourly flow and temperature data) 
+PT   ZR A=SHASTA DAM-CORR B=FLOW_WT  C=Temp_G2  E=1DAY F=Temperature (F)
+
+L9 temp       10
+L9 CONS1    1000
+
+EL
+
+c ************** Dummy Reservoir below Whiskeytown Dam at Igo (South fork Confluence)*****************
+c.ID IRCP   METL     IPL     SDZ    EDMAX   XQPCT   XQDEP     IZ   FICEL
+L2   230       1                      3.      .4       1
+c.  FK2R    FK2C    FK2S   SFMET1  SFMET2  sfmet3  QD_EV
+L2     1       1       1     -.1      1.     1.1       0
+C. Scaling factors for===>   EQT1    EQT2   KE
+LA           12.
+RS     5      2.     12.     24.     36.     52.                                 dummy
+RA     5      2.      3.      5.      6.      7.
+RE     5     570     575     580     582     584
+
+LS                   1.0     200       0      12       3    1105
+R1     1      10       2      40     100       0
+LI        CP         232      1. Clear Creek
+R1     2      10       2      40     100       0
+
+L9  TEMP     10.       0
+L9 CONS1    1000
+
+EL
+
+
+c.  IRCP    METL     IPL     SDZ   EDMAX   XQPCT   XQDEP
+c. Keswick Lake to Spring Creek              310
+CL Keswick Lake1, to Spring Creek,Sacramento River,308.5,302.7
+L2   200       1                     8.0      .4       1
+c.  FK2R    FK2C    FK2S   SFMET1  SFMET2  sfmet3  QD_EV
+L2     1       1       1     -.1      1.     1.0       0
+C. Scaling factors for===>   EQT1    EQT2   KE
+
+LS      13      13   5.0    1000
+
+c.RE    14     530     535     540     545     550     555     560     565     570
+c.RE   575     580     585     590     595
+
+C. Layering
+lt     5  .01E-4   1.E-4   1.E-6     -5.    1.33
+lu           .20     .20     .20     .20     .20
+
+R2     1    3900   574.0   220.0   577.8   264.4   581.5   308.8   585.3   353.1
+R3 589.0   397.5   592.8   441.9
+
+LI        CP         210      1. Sacramento below Shasta
+LV   US      .20     .20     .20     .20     .20
+
+R2     2    3900   567.3   220.0   572.7   274.3   578.2   328.6   583.6   382.9
+R3 589.0   437.3   594.4   491.6
+
+R2     3    3900   560.6   220.0   567.7   284.3   574.8   348.5   581.9   412.8
+R3 589.0   477.0   596.1   541.3
+
+LI     I IN F          1      1. local inflows
+
+R2     4    3900   553.9   220.0   562.7   304.1   571.5   388.3   580.2   472.4
+R3 589.0   556.5   597.8   640.6
+
+c.L.V   US       .20     .20     .20     .20     .20
+
+R2     5    3900   547.2   220.0   557.7   324.0   568.1   428.0   578.6   532.0
+R3 589.0   636.0   599.5   740.0
+
+R2     6    3900   540.5   220.0   552.6   343.9   564.8   467.8   576.9   591.6
+R3 589.0   715.5   601.1   839.4
+
+R2     7    3900   533.8   220.0   547.6   363.8   561.4   507.5   575.2   651.3
+R3 589.0   795.0   602.8   938.8
+
+c.L.V  DS        -1      13    1.33
+
+R2     8    3900   527.1   220.0   542.6   383.6   558.1   547.3   573.5   710.9
+R3 589.0   874.5   604.5  1038.1
+
+R2   -12    3900   520.4   220.0   537.6   403.5   554.7   587.0   571.9   770.5
+R3 589.0   954.0   606.2  1137.5
+
+c. Keswick Lake, Spring Creek branch
+CL Keswick Lake2, SC Tunnel, SC Tunnel, 0.6, 0.01
+R2    10    1000   550.0   100.0   559.8   174.4   569.5   248.8   579.3   323.1
+R3 589.0   397.5   598.8   471.9
+
+LI        CP         212      1. Spring Creek Tunnel
+LV   US      .20     .20     .20     .20     .20
+
+R2   -12    1000   522.0   200.0   538.8   309.0   555.5   418.0   572.3   527.0
+R3 589.0   636.0   605.8   745.0
+
+c. Keswick Lake below Spring Creek
+CL Keswick Lake3, below Spring Creek, Sacramento River, 302.7, 302
+R2    12    3500   513.7   220.0   532.5   483.0   551.4   746.0   570.2  1009.0
+R3 589.0  1272.0   607.8  1535.0
+
+R2    13    3500   507.0   220.0   527.5   443.3   548.0   666.5   568.5   889.8
+R3 589.0  1113.0   609.5  1336.3
+
+LW   DS        2    560.    280.       0
+
+c.... October cold water release from Shasta - isothermal 
+L9  TEMP     10.       0
+L9 CONS1    1000
+
+EL
+
+c **************** Dummy Reservoir - Cottonwood Creek gauge ******************
+c.ID IRCP   METL     IPL     SDZ    EDMAX   XQPCT   XQDEP     IZ   FICEL
+L2   176       1                      3.      .4       1
+LA           12.
+RS     5      2.     12.     24.     36.     52.                                 dummy
+RA     5      2.      3.      5.      6.      7.
+RE     5     365     370     375     377     379
+
+LS                   1.0     200       0      12       3    1105
+R1     1      10       2      40     100       0
+LI     I IN F         12      1. Cottonwood Creek
+R1     2      10       2      40     100       0
+
+L9  TEMP     10.       0
+L9 CONS1    1000
+
+EL
+
+c.       -1 <=== TO PRINT AFTER EACH REACH
+c.                        1 <=== to print stream geometry data
+c. S1    -1       1       0
+S1    15       1       0  0.0283
+
+c. The input sequence for the S2 Records controls the phasing of the reservoir
+c. simulation.  The input sequence must progress from upstream to downstream.
+c. If the upstream control point (S2.1) corresponds to a reservoir number
+c. (L2.1), then the reach is an upstream limit of a stream  section.  If the
+c. downstream control point (S2.3) corresponds to control point named as an
+c. inflow to a reservoir (LI.2 = "CP"), then the reach is the downstream limit
+c. of the stream section and cannot be referenced as an upstream limit (S1.1) elsewhere.
+c.
+c. Each reservoir must be separated by a stream reach.  The -0.1 indicates
+c. that the reach serves as a conveyance reach in which no changes in
+c. temperature are to be computed. (Cross section data are not required.)
+
+c  The following requirements must be met to properly display in the GUI.
+c  |-----------| << this character string must correspond to the stream name in the stream alignment map
+c                |-------------------------| << this character string must be unique
+CS Trinity River, below Trinity Dam
+S2   340    240.     330   230.0     1.0
+
+c. A short section of the Trinity River below Lewiston Dam is simulated
+c. so that the temperature of the release can be evaluated.  The flow at
+c. CP 300 is diverted from the river so that return to the Sacramento system is of
+c. no consequence
+
+CS Trinity River, below Lewiston Dam
+S2   320   220.0     300   210.0     1.0
+
+CR      219.5  A=TRINITY River  B=LEWISTON WQ(LWS)  E=IR-YEAR            
+
+CS CC Tunnel, abv Whiskeytown
+S2   244     5.0     242     0.1     2.5
+
+CS Clear Creek, Whiskeytown Dam to IGO
+S2   240    16.5     232    9.41    1.04
+SI    I IN F        10.0       3     1.0  South Fork
+
+CS SC Tunnel, Whiskeytown to Kexwick
+S2   214     5.0     212     0.6     2.2
+CR      2.0    A=SC TUNNEL   B=SPRING CR PH(SPP)  E=IR-YEAR           
+
+CS Sacramento River, below Shasta Dam
+S2   220    310.     210   308.5    0.75
+CR       309.9   A=SACRAMENTO   B=SHASTA WQ(SHD)  E=IR-YEAR             
+
+CS Clear Creek, IGO to Sacramento River
+S2   230     9.4     180    0.01    1.04
+CR      9.0      A=CLEAR CREEK  B=DS Whiskeytown Dam(IGO)  E=IR-YEAR            
+
+CS Sacramento River, Keswick Dam to Clear Creek
+S2   200   302.0     180   289.0     1.0
+
+SI    QD  W        298.5      -1      1.  ACID Canal
+c.replaced with South Fork Clear Cr at IGO... SI    I IN F       292.5      11     1.0  all creeks
+CR      301.5   A=SACRAMENTO   B=KESWICK WQ(KWK)  E=IR-YEAR         
+CR      289.5   A=SACRAMENTO  B=Abv Clear Creek(CCR)  E=IR-YEAR   
+
+CS Sacramento River, Clear Creek to Cow Creek
+S2   180    289.     178   280.0     1.0
+CR      284.0   A=SACRAMENTO  B=Anderson(AND)  E=IR-YEAR 
+
+SI    I IN F       284.5      11     .15  Churn & Stillwater Creeks
+SI    I IN F       280.1      11     .85  Cow Creek
+
+CS Sacramento River, Cow Creek to Cottonwood Creek
+S2   178   280.0     174   273.0     1.0
+SI    I IN F       277.3      11     .80  Bear+Ash Creek
+SI    I IN F       273.5      11     .20  Anderson Creek
+CR       275.0   A=SACRAMENTO  B=BALLS FERRY Bridge(BSF)  E=IR-YEAR
+
+c. Cottonwood Creek to Sacramento River
+S2   176     6.0     174    0.01     1.0
+
+CS Sacramento River, Cottonwood Creek to Battle Creek
+S2   174   273.0     172   271.0     1.0
+SI    I IN F       271.3      10     1.0  Battle Creek
+
+CS Sacramento River, Battle Creek to Bend Bridge
+S2   172   271.0     170   260.0     1.0
+SI    I IN F       260.5      10     1.0  Inks Creek
+CR       265.5   A=SACRAMENTO  B=JELLYS FERRY(JLF)  E=IR-YEAR
+CR       260.5   A=SACRAMENTO  B=BEND Bridge(BND)  E=IR-YEAR
+
+CS Sacramento River, Bend Bridge to Red Bluff Diversion Dam
+S2   170    260.     160   243.0     1.0
+SI    I IN F       253.3      10     1.0  Paynes Creek
+CR       243.5   A=SACRAMENTO   B=RB Div Dam(RDB)  E=IR-YEAR
+c.  US CP   DS CP    METZ   HEXF    K2OPP   RK2MI     RK2  K2min   K2max
+c.                    DC    BEDDC  BEDDEP     IZ   ICEDEP  SFMET1  SFMET2  SFMET3
+
+c.... Trinity River
+SR   340     300       1               2       0       0     1.0     5.0
+SR                  0.44    .010     0.5       0       0     1.0     .75     1.0
+
+c.... Clear Creek Tunnel
+SR   244     242       1               2       0       0     1.0     5.0
+SR                  0.44    .010     0.5       0       0     0.0      1.   0.001
+c.... Spring and Creek Tunnel
+SR   214     212       1               2       0       0     1.0     5.0
+SR                  0.44    .010     0.5       0       0     0.0      1.   0.001
+
+c.... Sacramento below Shasta Dam
+SR   220     210       1               2       0       0     1.0     5.0
+c. revised heat exchange parameters based on December 2014 validation
+SR                  0.44    .010     0.5       0       0     1.0      .9     1.0
+
+c.... Clear Creek, below Whiskeytown Dam
+SR   240     232       1               2       0       0     1.0     5.0
+SR                  0.44    .010    0.75       0       0     3.0    0.95     1.0
+SR   230     180       1               2       0       0     1.0     5.0
+SR                  0.44    .010     0.5       0       0     3.0    0.95     1.0
+
+c.... Sacramento River, Keswick Dam to Clear Creek
+SR   200     180       1               2       0       0     1.0     5.0
+SR                  0.44    .010    0.25       0       0     4.0    0.73     1.0
+
+c.... Sacramento River, Clear Creek to Red Bluff Diversion Dam
+SR   180     160       1               2       0       0     1.0     5.0
+SR                  0.44    .010    0.25       0       0     5.0    0.71     1.0
+
+c. cross-section data
+S3FILE= 2RB_S3.dat
+S3END
+
+ES
+
+nolist
+
+C... TRIBUTARY INFLOW DATA
+I1   P  20020101        20161030
+
+I2FILE= 2RB_trib.dat
+I2END
+ 
+EI
+ 
+C. Gate operation data determine operation of the outlets.
+c. Withdrawal sequence is Power, Flood control (low Level outlets) spillway.
+ 
+G1      20010101        20161231
+c. Trinity and Whiskeytown 
+G2  340 19210101    7800   12000    4600       0                     312
+G2  240 19210101     900   15000       0       0                      12
+c. TCD targets defined as observed via DSS
+
+ER 
+

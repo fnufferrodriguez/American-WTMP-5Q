@@ -1,0 +1,15 @@
+c. Beginning and ending dates
+c.Date    19220101        20030930      6
+Date    20150101        20151231      6
+
+c. HEC-5 data, low at 24-hour time steps
+2RB_5.dat
+c. HEC-5Q data, water quality at 6-hour time steps
+2RB_5Q.dat
+
+c. run specific records follow
+5 data modifications
+end 5 modifications
+5Q data modifications
+end 5Q modifications
+ER

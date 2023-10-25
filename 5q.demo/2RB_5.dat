@@ -1,0 +1,460 @@
+c xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.5Q
+c file naming within the HEC-5 data set for USBR interface
+c   HEC-5 ASCII output file
+output file=H5.2015.out
+
+c   DSS input file
+DSS file=2002ON.dss
+
+c  end of file assignments
+c xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+T1   Upper Sacramento River model demonstration
+T2   Temperature Analysis/validation: 2015-2016
+T3   Trinity and Sacramento rivers
+J1     0       1       5       3       4       2       0       0
+J2    24     1.0       0       0       0       0       0
+J3     4                       0              -1      24       0       0
+
+c.... Optional!! >>> remove routing.... Recommended for CalSim monthly flows
+C! no routing
+
+C J8490.11  460.11  590.11 580.11 
+
+C J8 Record >>> CP.## where xx defines the output parameter
+c .03 - Reservoir or stream diversion
+c .04 - stream flow ...................................(required for 5Q reservoir operation option)
+c .09 - Reservoir inflow
+c .10 - Reservoir outflow .............................(required for 5Q reservoir operation option)
+c .11 - Reservoir storage .............................(required for 5Q reservoir operation option)
+c .12 - Reservoir Case ................................(required for 5Q reservoir operation option)
+c .21 - Reservoir evaporation
+c .22 - Reservoir elevation
+c .38 - Reservoir top of conservation
+c .24 - Reservoir or stream incremental local flow
+
+c Minimum DSS output requirement for operation to meet temperature targes
+c .10 - Reservoir outflow .............................(required for 5Q reservoir operation option)
+c .11 - Reservoir storage .............................(required for 5Q reservoir operation option)
+c .12 - Reservoir Case ................................(required for 5Q reservoir operation option)
+
+J8340.11  340.22  240.11  240.22  220.11  220.22  220.10  200.10  170.04  160.04
+
+JZ242.04  290.04  232.04  214.04  212.04  210.04  180.04  178.04  174.04  172.04  
+JZ170.04  160.04     
+
+JZ340.03  320.03  240.03  220.03  200.03  180.03
+JZ340.09  320.09  240.09  220.09  200.09
+JZ340.10  320.10  240.10  220.10  200.10
+JZ340.11  320.11  240.11  220.11  200.11
+JZ340.12  320.12  240.12  220.12  200.12
+JZ340.21  320.21  240.21  220.21  200.21
+JZ340.22  320.22  240.22  220.22  200.22
+C JZ340.24  320.24  240.24  220.24  200.24
+C JZ340.38  320.38  240.38  220.38  200.38
+ 
+
+C  Insertion of the J9 Record triggers the HEC-5Q simulation option.  All of
+C  the other inputs are standard HEC-5 input records.  These input records are
+C  described in Appendix H.  The HEC-5Q options specified on the J9 Record
+C  are described in Exhibit 3, Section 1.
+C  IDQEV  IFLOAG ISTEADY  ICALIB   QCOSA    IIJ9    IPL1    IPL2    IPL3   IRDLN
+J9     0       0       0       1       0       0       0       0       1       1
+
+C ********* dummy reservoir - Cottonwood Cr. ************
+RL   176
+RO
+RS     2      10   10000
+C      2    9999      -1
+RQ     2      -1      -1
+CP   176  500000       0       0
+IDS176-Cottonwood Creek
+c... Cottonwood Creek defined explicitly
+RT   176     174
+
+C **************** Trinity Dam / Reservoir ****************
+C Reservoir Level               Elevation, feet
+C  1 : TOP OF INACTIVE                2,000
+C  2 : TOP OF BUFFER POOL             2,145
+C  3 : TOP OF CONSERVATION POOL       2,370
+C  4 : TOP OF FLOOD CONTROL POOL      2,387
+C  5 : TOP OF DAM                     2,395
+
+C ####### ===> The historical elevations need to be inserted into DSS to allow
+C              dynamic assignment of starting elevation for all reservoirs
+c.... all starting elevations must be defined in DSS (ZR SS) for:
+c.ZR SS340 A=TRINITY B=TRINITY  C=STORAGE E=1DAY F=2020D09E-1
+c.ZR SS240 A=CLEAR_CR  B=WHISKEYTOWN C=STORAGE E=1DAY F=2020D09E-1
+c.ZR SS220 A=SACRAMENTO B=SHASTA  C=STORAGE E=1DAY F=2020D09E-1
+c.ZR SS1136 A=STONY_CR B=BLACK BUTTE C=STORAGE E=1DAY F=2020D09E-1
+
+RL   340 -2344.0
+RL     1     340      -1           12370
+RL     2     340      -1          212600
+RL     3     340      -1         2447700
+RL     4     340      -1         2739600
+RL     5     340      -1         2791100
+
+c RO     3     330     320     300
+RO
+c... revise bottom of the area capacity to eliminate large bottom element that may have water quality ramifications
+RS   -45     .04     .67    1.89    4.13    7.57   12.37   18.66   26.44   35.83
+RS 47.02   60.22   75.50   92.60  112.93  136.16  162.23  190.76  221.70  255.62
+RS292.86  333.15  376.53  423.56  474.74  529.61  588.41  651.60  719.87  793.41
+RS871.67  955.14  1044.0  1138.6  1239.5  1347.3  1462.2  1583.6  1711.4  1845.6
+RS1986.4  2133.9  2287.1  2447.7  2617.0  2791.1
+
+RQ    45    1100    1200    1400    1600    1750    1900    1800    1850    1900
+RQ  2000    2200    7840   10000   12000   14180   14700   15150   15820   16470
+RQ 17120   17710   18300   18730   18900   19150   19500   19700   19900   20100
+RQ 22070   28060   35700   60000   96000  100000  100000  100000  100000  100000
+RQ100000  100000  100000  100000  100000  100000
+
+RA    45      19      87     170     294     409     569     704     869    1030
+RA  1230    1431    1648    1859    2181    2495    2746    2986    3232    3586
+RA  3895    4195    4517    4933    5342    5673    6134    6556    7154    7602
+RA  8105    8646    9190    9796   10443   11192   11861   12486   13145   13752
+RA 14483   15075   15634   16575   17361   17833
+
+RE    45    1950    1960    1970    1980    1990    2000    2010    2020    2030
+RE  2040    2050    2060    2070    2080    2090    2100    2110    2120    2130
+RE  2140    2150    2160    2170    2180    2190    2200    2210    2220    2230
+RE  2240    2250    2260    2270    2280    2290    2300    2310    2320    2330
+RE  2340    2350    2360    2370    2380    2390
+
+CP   340  299999       0       0
+IDT340-Trinity Res
+C Trinity Dam to Lewiston Reservoir
+RT   340     330
+C. Evaporation defined as a daily rate
+CP   330  299999       0       0
+IDT330-abv Lewiston Res
+
+C route through reservoir
+RT   330     320
+
+C **************** Lewiston Dam / Reservoir ****************
+C Reservoir Level               Elevation, feet
+C  1 : TOP OF INACTIVE                1,870
+C  2 : TOP OF BUFFER POOL             1,901
+C  3 : TOP OF CONSERVATION POOL       1,902
+C  4 : TOP OF FLOOD CONTROL POOL      1,903
+C  5 : TOP OF DAM                     1,904
+c.... average of 2002-16 observed
+RL   320   14050
+RL     1     320      -1            1543
+RL     2     320      -1           13925
+RL     3     320      -1           14685
+RL     4     320      -1           15445
+RL     5     320      -1           16200
+
+C RO     1     300
+RO
+
+RS    17      14      65     167     318     547     941    1543    2397    3598
+RS  5181    7232    9871   13175   13925   14685   15445   16200
+
+RQ    17      -1      -1      -1      -1      -1      -1      -1      -1      -1
+RQ    -1      -1      -1      -1      -1      -1      -1      -1
+
+RA    17       6      16      26      37      62     106     146     212     285
+RA   369     477     607     734     744     755     766     775
+
+RE    17    1840    1845    1850    1855    1860    1865    1870    1875    1880
+RE  1885    1890    1895    1900    1901    1902    1903    1904
+
+CP   320  200000       0       0
+IDT320-Lewiston Res
+RT   320     300
+C.... Clear Creek Tunnel
+DR   320     244                                      -5
+
+C ********* Control point below Lewiston Dam ************
+C add to simulate temperature in a short section of the Trinity River below Lewiston Dam
+CP   300  200000     300     250
+IDT300-blw Lewiston Dam
+RT   300     290
+
+C ********* second Control point below Lewiston Dam ************
+C add to divert flow before returning to lower end of system
+CP   290  200000       0       0
+IDT290-trinty downstream
+RT   290     100
+c Remove most of the flow before returning to lower end of system (flow versus flow)
+DR   290                                              -1                
+QS     8       1     100     500    1000    3000    5000   10000  100000
+QD     8      .9    99.8   499.7   999.6  2999.5  4999.4  9999.2   99999
+
+C ********* dummy reservoir @ Clear Creek tunnel power plant ************
+RL   244
+RO
+RS     2      10   10000
+C      2    9999      -1
+RQ     2      -1      -1
+CP   244  499999
+IDC244-CR.Tunnel
+RT   244     242
+
+CP   242  499999
+IDC242-CLEAR.CR.PP
+RT   242     240
+
+C **************** Whiskeytown Dam / Reservoir ****************
+C Reservoir Level               Elevation, feet
+C  1 : TOP OF INACTIVE                1,085
+C  2 : TOP OF BUFFER POOL             1,100
+C  3 : TOP OF CONSERVATION POOL       1,210
+C  4 : TOP OF FLOOD CONTROL POOL      1,220.5
+C  5 : TOP OF DAM                     1,225
+
+RL   240 -1209.8
+RL     1     240      -1            1676
+RL     2     240      -1            2542
+RL     3     240      -1          241096
+RL     4     240      -1          276117
+RL     5     240      -1          292000
+
+C RO     1     230
+RO
+RS    26      27      89     227     501     994    1797    3055    4898    7418
+RS 10751   15076   20589   27542   36185   46701   59265   73960   90837  109952
+RS131413  156276  181513  210125  241096  274389  292000
+
+RQ    26    2000    3200    4500    5000    5500    6000    6500    7000    7400
+RQ  7800    8200    8600    9000    9300    9600    9900   10200   10500   10800
+RQ 11100   11400   11700   12000   10200   26000  999999
+
+RA    26       4       9      20      38      65     102     158     219     295
+RA   383     496     623     787     963    1164    1373    1591    1809    2039
+RA  2279    2519    2753    2994    3224    3459    3600
+
+RE    26     980     990    1000    1010    1020    1030    1040    1050    1060
+RE  1070    1080    1090    1100    1110    1120    1130    1140    1150    1160
+RE  1170    1180    1190    1200    1210    1220    1225
+
+CP   240  500000       0       0
+IDC240-Whiskeytown Dam
+RT   240     232
+c... Spring Creek Tunnel
+DR   240     214                                      -5
+
+C Clear Creek below Whiskeytown Dam
+CP   232  500000       0       0
+IDC232-blw Whiskeytown Dam
+RT   232     230
+
+C ********* dummy reservoir below Whiskeytown Dam - IGO below South Fork Clear Creek ************
+RL   230
+RO
+RS     2      10   10000
+C      2    9999      -1
+RQ     2      -1      -1
+CP   230  500000       0       0
+IDC230-Clear CR blw Dam
+RT   230     180
+
+C ********* dummy reservoir @ spring Creek tunnel power plant ************
+RL   214
+RO
+RS     2      10   10000
+C      2    9999      -1
+RQ     2      -1      -1
+CP   214  499999
+IDS214-Spring Cr.Tunnel
+RT   214     212
+
+CP   212  250000
+IDS212-Spring Cr.PP
+RT   212     200
+
+C **************** Shasta Dam / Reservoir ****************
+C Reservoir Level               Elevation, feet
+C  1 : TOP OF INACTIVE                  810
+C  2 : TOP OF BUFFER POOL             1,000
+C  3 : TOP OF CONSERVATION POOL       1,048 (+18')
+C  4 : TOP OF FLOOD CONTROL POOL      1,068 (+18')
+C  5 : TOP OF DAM                     1,085 (+18')
+
+RL   220    -900
+RL     1     220      -1           25103
+
+c Based on 1995 - 2000 operation data
+C    DATE >>>>>>>>                01Jan   01Mar   01May   01Jul   01Oct   31Dec
+C    ELEVATION >>>                  990    1000    1040    1040     980     990
+RL     2     220       6          261660  282850  379260  379260  241600  261660
+RL     3     220       6         3238900 3533500 4552100 4552100 3238900 3238900
+RL     4     220      -1         4580000
+RL     5     220      -1         5380000
+
+C     DATE                         01Jan   01Mar   01May   01Jul   01Oct   31Dec
+C     ELEVATION                    1018    1030    1067    1067    1018    1018
+C                      CS     6       1      61     122     183     275     365
+C    assumed 18-foot extension (623,000 AF) in the flood control and conservation pool
+c.... Big Shasta >>>>> RL     2     220       6         3240000 3452000 4416000 4416000 3040000 3240000
+c.... Big Shasta >>>>> RL     3     220       6         3862000 4156000 5175000 5175000 4552000 3862000
+c.... Big Shasta >>>>> RL     4     220      -1         5200000
+c.... Big Shasta >>>>> RL     5     220      -1         6000000
+
+C RO     1     210
+RO
+
+c... revise bottom of the area capacity to eliminate large bottom element that may have water quality ramifications
+RS   -49    1.58   11.40   30.25   51.10   80.31   98.97  121.07  146.79  176.35
+RS210.15  248.51  291.44  339.00  391.74  450.37  515.54  587.13  665.51  751.03
+RS843.59  943.93  1051.7  1167.9  1291.9  1424.8  1566.2  1717.3  1877.0  2046.8
+RS2226.1  2416.0  2616.6  2828.5  3051.8  3238.9  3286.9  3533.5  3792.6  4063.1
+RS4346.7  4552.1  4642.2  4856.8  4950.7  5141.0  5223.0  5413.0   5900.   6370.
+RQ    49   19999   19999   19999   19999   19999   19999   19999   19999   19999
+RQ 19999   19999   19999   19999   19999   19999   19999   25000   35000   44000
+RQ 52000   54000   56000   57000   58000   58500   59000   59500   60000   64000
+RQ 68000   71000   73000   75000   76000   76500   76600   77000   77500   78000
+RQ 78000   78500   80000  110000  150000  150000  150000  150000  150000  150000
+
+RA    49      48     437     850    1234    1704    2032    2388    2760    3160
+RA  3606    4067    4519    5002    5557    6178    6832    7492    8190    8900
+RA  9639   10404   11182   12005   12839   13716   14618   15540   16572   17452
+RA 18454   19521   20620   21751   22914   23882   24082   25403   26536   27700
+RA 28950   29740   30230   31080   31330   32200   32600   33400   42000   51000
+
+RE    49     630     650     680     700     720     730     740     750     760
+RE   770     780     790     800     810     820     830     840     850     860
+RE   870     880     890     900     910     920     930     940     950     960
+RE   970     980     990    1000    1010    1018    1020    1030    1040    1050
+RE  1060    1067    1070    1077    1080    1087    1090    1091    1101    1111
+
+CP   220  450000       0       0
+IDS220-Shasta Dam
+RT   220     210
+DR   220                                              -5
+
+CS     6       1      61     122     183     275     365
+C   DATE   01Jan   01Mar   01May   01Jul   01Oct   31Dec
+
+C Sacramento River above Keswick
+CP   210  450000       0       0
+IDS210-Above Keswick
+RT   210     200
+
+C **************** Keswick Dam / Reservoir ****************
+C Reservoir Level               Elevation, feet
+C  1 : TOP OF INACTIVE                550
+C  2 : TOP OF BUFFER POOL             570
+C  3 : TOP OF CONSERVATION POOL       581
+C  4 : TOP OF FLOOD CONTROL POOL      586
+C  5 : TOP OF DAM                     589
+
+RL   200   23800    6950   14338   23800   23999   25072
+c RO     1     200
+RO
+
+RS    18      20     300    1150    2514    4433    5612    6950    8486   10201
+RS 12167   14338   16811   18410   20100   21890   23129   23772   25072
+
+RQ    18   99999   99999   99999   99999   99999   99999   99999   99999   99999
+RQ 99999   99999   99999   99999   99999   99999   99999   99999   99999
+
+RA    18      20      65     110     166     222     253     287     325     367
+RA   414     463     518     550     585     615     632     640     660
+
+RE    18     504     510     520     530     540     545     550     555     560
+RE   565     570     575     578     581     584     586     587     589
+
+CP   200  500000       0       0
+IDS200-Keswick Dam
+RT   200     180     1.9
+CR     2     .87     .13
+C. 2002 EVAPORATION INCLUDED IN THE INFLOW COMPUTATIONS FOR ALL RESERVOIRS in 2002 >>DR   200                                              -5
+
+C... CALSIM Inflows defined at the following locations
+    Sacramento River inflows
+c.ZR IN180  A=Sacramento B=Cow Cr         C=flow-in                 +C10801
+c.ZR IN178  A=Sacramento B=Cow Cr         C=flow-in                 +C10801
+c.ZR IN176  A=Sacramento B=Cottonwood Cr  C=flow-in                 +C10802
+c.ZR IN174  A=Sacramento B=Bend Bridge    C=flow-in                 +I109   +R109
+c.ZR IN172  A=Sacramento B=Battle Cr      C=flow-in                 +C10803
+c.ZR IN170  A=Sacramento B=Bend Bridge    C=flow-in                 +I109   +R109
+c.ZR IN160  A=Sacramento B=Paynes Cr      C=flow-in                 +C11001  +I112
+c. NO C1 RECORDS ARE REQUIRED EXCEPT TO SEPARATE IN180 & IN178 AND IN174 & IN170
+
+CP   180  500000       0       0
+IDS180-Clear Creek confl
+RT   180     178     1.9
+CR     2     .91     .09
+C Anderson Cottonwood Irrigation District (ACID) diversion
+
+DR   180                                              -5
+
+CP   178  500000       0       0
+IDS178-below Cow Creek
+
+RT   178     174     1.9
+CR     2     .95     .05
+
+CP   174  500000       0       0
+IDS174-Cottonwood Creek
+RT   174     172
+
+CP   172  500000       0
+IDS172-Battle Creek
+c inflow is defined - originally combined with Cottonwood Creek
+RT   172     170     1.9
+CR     2     .90     .10
+
+CP   170  500000       0
+IDS170-Bend Bridge
+RT   170     160     1.9
+CR     2     .85     .15
+
+CP   160  500000       0
+IDS160-RedBluff Diversion Dam Site-Sacramento River
+
+c. 2002 calibration; estimate for Red Bluff - disable for CALSIM  
+c. Red Bluff inflow = 40% of Bend Bridge inflow
+C1   170     .40
+RT   160     100
+
+CP   100  500000       0
+IDDummy stub blw Red Bluff Diversion Dam Site-Sacramento River
+RT   100
+                                              
+ED
+
+C Daily reservoir inflows and outflows are stored in DSS file format.  
+C Allocation of the total inflow to individual tributaries is controlled 
+C within the HEC-5Q data sets.
+
+BF     2     365     365       091010100              24                    1900
+C NOLIST
+ZR SS340   A=TRINITY      B=TRINITY LAKE C=STORAGE      F=OBSERVED    
+ZR SS240   A=CLEAR CREEK  B=WHISKEYTOWN  C=STORAGE      F=OBSERVED    
+ZR SS220   A=SACRAMENTO   B=SHASTA       C=STORAGE      F=OBSERVED    
+ZR SS200   A=SACRAMENTO   B=KESWICK      C=STORAGE      F=OBSERVED    
+ZR EV340   A=ALL RIVERS   B=ALL RES      C=EVAPORATION  F=TYPICAL EVAP
+ZR EV240   A=ALL RIVERS   B=ALL RES      C=EVAPORATION  F=TYPICAL EVAP
+ZR EV220   A=ALL RIVERS   B=ALL RES      C=EVAPORATION  F=TYPICAL EVAP
+ZR QA340   A=TRINITY      B=TRINITY DAM  C=FLOW-OUT     F=OBSERVED    
+ZR QA240   A=CLEAR CREEK  B=WHISKEYTOWN  C=FLOW-OUT     F=OBSERVED    
+ZR QA220   A=SACRAMENTO   B=SHASTA       C=FLOW-OUT     F=OBSERVED    
+ZR QA200   A=SACRAMENTO   B=KESWICK      C=FLOW-OUT     F=BALANCE    
+ZR IN340   A=TRINITY      B=TRINITY LAKE C=FLOW-IN      F=BALANCE     
+ZR IN320   A=TRINITY      B=Lewiston     C=FLOW-IN      F=BALANCE     
+ZR IN240   A=CLEAR CREEK  B=ABV WHISKEY  C=FLOW-IN      F=BALANCE     
+ZR IN220   A=SACRAMENTO   B=SHASTA       C=FLOW-IN      F=BALANCE      
+
+ZR QD240   A=SPRING CREEK B=TUNNEL       C=FLOW-DIV     F=ASSUMED     
+ZR QD320   A=CLEAR CREEK  B=TUNNEL       C=FLOW-DIV     F=WHI-IN NO NEG    
+C ZR QD220   A=SACRAMENTO   B=City_Shasta  C=FLOW-DIV     F=Testing       
+
+ZR QD180   A=SACRAMENTO   B=ACID         C=FLOW-DIV     F=Estimated  
+
+ZR IN232   A=Clear Creek  B=South Fork   C=FLOW-IN      F=Balance 
+ZR IN176   A=SACRAMENTO   B=COTTONWOOD   C=FLOW-IN      F=SCALED.29    
+ZR IN178   A=SACRAMENTO   B=CP178        C=FLOW-IN      F=SCALED.30   
+ZR IN174   A=SACRAMENTO   B=CP174        C=FLOW-IN      F=SCALED.36   
+ZR IN172   A=SACRAMENTO   B=CP172        C=FLOW-IN      F=SCALED.22   
+ZR IN170   A=SACRAMENTO   B=CP170        C=FLOW-IN      F=SCALED.12   
+
+ZW              A=HEC-5 F=2015.demo
+EJ 
+
+ER
